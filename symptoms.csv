@@ -1,0 +1,41 @@
+symptom_id,symptom_name
+1,Fever
+2,Cough
+3,Sore Throat
+4,Sneezing
+5,Runny Nose
+6,Headache
+7,Nausea
+8,Vomiting
+9,Diarrhea
+10,Body Pain
+11,Fatigue
+12,Dizziness
+13,Skin Rash
+14,Dry Mouth
+15,Itchy Eyes
+16,Red Eyes
+17,Ear Pain
+18,Difficulty Sleeping
+19,Wheezing
+20,Weakness
+21,Burning Sensation
+22,Swelling
+23,Facial Pain
+24,Sweating
+25,Difficulty Swallowing
+26,Chest Burning
+27,Bloating
+28,Blocked Nose
+29,Watery Eyes
+30,Hearing Discomfort
+31,Mucus
+32,Shortness Of Breath
+33,Hard Stool
+34,Rapid Heartbeat
+35,Pale Skin
+36,Tooth Pain
+37,Gum Swelling
+38,Burning Urination
+39,Frequent Urination
+40,Pelvic Pain

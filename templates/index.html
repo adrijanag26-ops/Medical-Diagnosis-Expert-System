@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Diagnosis System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <nav class="topbar">
+                <div class="brand-lockup">
+                    <div class="brand-mark">MDS</div>
+                    <div>
+                        <p class="eyebrow">Clinical Decision Support</p>
+                        <h1>Medical Diagnosis System</h1>
+                    </div>
+                </div>
+                <div class="topbar-badge">Educational Use</div>
+            </nav>
+
+            <div class="hero-grid">
+                <section class="hero-copy">
+                    <p class="eyebrow">Smart symptom screening</p>
+                    <h2>Professional diagnosis interface for fast symptom-based disease matching.</h2>
+                    <p class="hero-text">
+                        Review symptom patterns, identify the closest matching disease from your rule base,
+                        and present prevention guidance in a clear healthcare-style experience.
+                    </p>
+
+                    <div class="hero-stats">
+                        <article class="stat-card">
+                            <span class="stat-value">{{ total_symptoms }}</span>
+                            <span class="stat-label">Symptoms in dataset</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-value">23</span>
+                            <span class="stat-label">Rule-based conditions</span>
+                        </article>
+                        <article class="stat-card">
+                            <span class="stat-value">24/7</span>
+                            <span class="stat-label">Instant web access</span>
+                        </article>
+                    </div>
+                </section>
+
+                <aside class="hero-panel">
+                    <p class="panel-kicker">Platform summary</p>
+                    <ul class="summary-list">
+                        <li>Checkbox-based symptom capture for quick screening</li>
+                        <li>Rule-driven disease matching with transparent score output</li>
+                        <li>Built-in prevention advice for each diagnosis record</li>
+                    </ul>
+                    <p class="hero-note">
+                        This system supports training and awareness workflows. It should not replace a licensed medical consultation.
+                    </p>
+                </aside>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section class="workspace-card form-card">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Step 1</p>
+                        <h3>Select reported symptoms</h3>
+                    </div>
+                    <p class="section-copy">Choose all symptoms that apply, then run the diagnosis engine to evaluate the best match.</p>
+                </div>
+
+                <form method="POST" action="/" class="diagnosis-form">
+                    <div class="symptom-grid">
+                        {% for symptom in symptoms %}
+                        <label class="symptom-card">
+                            <input
+                                type="checkbox"
+                                name="symptoms"
+                                value="{{ symptom }}"
+                                {% if symptom in selected_symptoms %}checked{% endif %}
+                            >
+                            <span class="check-indicator"></span>
+                            <span class="symptom-copy">
+                                <strong>{{ symptom.title() }}</strong>
+                                <small>Include in clinical screening</small>
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">Run Diagnosis</button>
+                        <p class="action-note">Tip: selecting multiple related symptoms improves the matching result.</p>
+                    </div>
+                </form>
+            </section>
+
+            <section class="workspace-card result-card">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Step 2</p>
+                        <h3>Diagnosis result</h3>
+                    </div>
+                    <p class="section-copy">The panel below shows the closest rule-based disease match and its related prevention guidance.</p>
+                </div>
+
+                {% if result %}
+                <div class="result-state">
+                    <div class="result-banner">
+                        <span class="result-tag">Closest Match</span>
+                        <span class="score-chip">{{ score }} symptom match{% if score != 1 %}es{% endif %}</span>
+                    </div>
+
+                    <div class="diagnosis-panel">
+                        <p class="result-label">Detected condition</p>
+                        <h2>{{ result }}</h2>
+                        <p class="result-summary">
+                            The selected symptom pattern aligns most closely with this condition in your current knowledge base.
+                        </p>
+                    </div>
+
+                    <div class="guidance-panel">
+                        <p class="result-label">Recommended prevention guidance</p>
+                        <p>{{ prevention }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <div class="empty-badge">Awaiting Input</div>
+                    <h2>No diagnosis generated yet</h2>
+                    <p>Select one or more symptoms to generate a rule-based disease match and view prevention advice.</p>
+                </div>
+                {% endif %}
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Medical Diagnosis System</p>
+            <p>Designed for academic projects, demonstrations, and healthcare training experiences.</p>
+        </footer>
+    </div>
+</body>
+</html>

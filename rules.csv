@@ -1,0 +1,24 @@
+rule_id,symptoms,disease
+1,"Sneezing,Runny Nose,Sore Throat",Common Cold
+2,"Fever,Cough,Sore Throat,Body Pain",Flu
+3,"Headache,Nausea",Migraine
+4,"Vomiting,Diarrhea,Stomach Pain",Food Poisoning
+5,"Sneezing,Itchy Eyes,Skin Rash",Allergy
+6,"Dry Mouth,Dizziness,Fatigue",Dehydration
+7,"Chest Burning,Bloating",Acidity
+8,"Fever,Weakness,Body Pain",Viral Fever
+9,"Blocked Nose,Headache,Facial Pain",Sinusitis
+10,"Red Eyes,Itchy Eyes,Watery Eyes",Conjunctivitis
+11,"Ear Pain,Fever,Hearing Discomfort",Ear Infection
+12,"Sore Throat,Fever,Difficulty Swallowing",Tonsillitis
+13,"Cough,Mucus,Chest Burning",Bronchitis
+14,"Sweating,Dizziness,Weakness",Heat Exhaustion
+15,"Wheezing,Cough,Shortness Of Breath",Mild Asthma
+16,"Skin Rash,Swelling,Itching",Skin Infection
+17,"Nausea,Dizziness,Vomiting",Motion Sickness
+18,"Hard Stool,Bloating",Constipation
+19,"Sweating,Rapid Heartbeat",Anxiety
+20,"Difficulty Sleeping,Fatigue",Insomnia
+21,"Weakness,Pale Skin,Dizziness",Mild Anemia
+22,"Tooth Pain,Gum Swelling",Dental Infection
+23,"Burning Urination,Frequent Urination,Pelvic Pain",UTI
