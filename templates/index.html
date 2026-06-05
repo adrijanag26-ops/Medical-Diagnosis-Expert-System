@@ -38,8 +38,8 @@
                             <span class="stat-label">Symptoms in dataset</span>
                         </article>
                         <article class="stat-card">
-                            <span class="stat-value">23</span>
-                            <span class="stat-label">Rule-based conditions</span>
+                            <span class="stat-value">Hybrid</span>
+                            <span class="stat-label">Rule and score engine</span>
                         </article>
                         <article class="stat-card">
                             <span class="stat-value">24/7</span>
@@ -52,8 +52,8 @@
                     <p class="panel-kicker">Platform summary</p>
                     <ul class="summary-list">
                         <li>Checkbox-based symptom capture for quick screening</li>
-                        <li>Rule-driven disease matching with transparent score output</li>
-                        <li>Built-in prevention advice for each diagnosis record</li>
+                        <li>Ranked multi-disease probability scoring</li>
+                        <li>Severity, urgency, specialist, and prevention guidance</li>
                     </ul>
                     <p class="hero-note">
                         This system supports training and awareness workflows. It should not replace a licensed medical consultation.
@@ -104,27 +104,93 @@
                         <p class="eyebrow">Step 2</p>
                         <h3>Diagnosis result</h3>
                     </div>
-                    <p class="section-copy">The panel below shows the closest rule-based disease match and its related prevention guidance.</p>
+                    <p class="section-copy">The panel below shows the hybrid expert result, ranked alternatives, and healthcare recommendations.</p>
                 </div>
 
                 {% if result %}
                 <div class="result-state">
                     <div class="result-banner">
-                        <span class="result-tag">Closest Match</span>
-                        <span class="score-chip">{{ score }} symptom match{% if score != 1 %}es{% endif %}</span>
+                        <span class="result-tag">Hybrid Expert System</span>
+                        <span class="score-chip">{{ diagnosis_report.probability }}% confidence</span>
                     </div>
 
                     <div class="diagnosis-panel">
                         <p class="result-label">Detected condition</p>
                         <h2>{{ result }}</h2>
                         <p class="result-summary">
-                            The selected symptom pattern aligns most closely with this condition in your current knowledge base.
+                            Rule engine: {{ diagnosis_report.category }}.
+                            Prediction engine: {{ result }} with {{ diagnosis_report.probability }}% estimated confidence.
                         </p>
+                        <div class="diagnosis-metrics">
+                            <span>{{ score }} of {{ diagnosis_report.required_symptoms }} symptoms matched</span>
+                            <span>{{ diagnosis_report.severity }} severity</span>
+                        </div>
+                    </div>
+
+                    <div class="risk-panel">
+                        <div class="panel-heading">
+                            <p class="result-label">Multi-disease risk scoring</p>
+                            <h4>Ranked possibilities</h4>
+                        </div>
+                        <table class="risk-table">
+                            <thead>
+                                <tr>
+                                    <th>Condition</th>
+                                    <th>Probability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in top_results %}
+                                <tr>
+                                    <td>{{ item.disease }}</td>
+                                    <td>{{ item.probability }}%</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="severity-panel">
+                        <p class="result-label">Disease severity assessment</p>
+                        <div class="severity-row">
+                            <span class="severity-badge severity-{{ diagnosis_report.severity|lower }}">{{ diagnosis_report.severity }}</span>
+                            <p>
+                                Urgency level: <strong>{{ diagnosis_report.urgency }}</strong>.
+                                {% if diagnosis_report.severity == "Severe" %}
+                                Seek timely medical care, especially if symptoms are worsening.
+                                {% elif diagnosis_report.severity == "Moderate" %}
+                                Monitor symptoms and consult a doctor if they persist.
+                                {% else %}
+                                Basic care and observation may be enough for mild symptoms.
+                                {% endif %}
+                            </p>
+                        </div>
                     </div>
 
                     <div class="guidance-panel">
                         <p class="result-label">Recommended prevention guidance</p>
                         <p>{{ prevention }}</p>
+                    </div>
+
+                    <div class="recommendation-panel">
+                        <p class="result-label">Healthcare recommendation module</p>
+                        <div class="recommendation-grid">
+                            <div>
+                                <h4>Suggested specialist</h4>
+                                <ul>
+                                    {% for specialist in diagnosis_report.specialists %}
+                                    <li>{{ specialist }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                            <div>
+                                <h4>Care direction</h4>
+                                <p>
+                                    Contact a nearby clinic or hospital if symptoms are persistent,
+                                    severe, or affecting normal daily activity.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
                 {% else %}

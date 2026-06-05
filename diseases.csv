@@ -1,24 +1,24 @@
 disease_id,disease_name,prevention
-1,Common Cold,Drink warm fluids and rest
-2,Flu,Take rest and stay hydrated
-3,Migraine,Reduce stress and sleep properly
-4,Food Poisoning,Eat hygienic food
-5,Allergy,Avoid dust and allergens
-6,Dehydration,Drink enough water
-7,Acidity,Avoid oily and spicy food
-8,Viral Fever,Take proper rest
-9,Sinusitis,Avoid cold exposure
-10,Conjunctivitis,Avoid touching eyes
-11,Ear Infection,Keep ears clean
-12,Tonsillitis,Drink warm water
-13,Bronchitis,Avoid smoking and pollution
-14,Heat Exhaustion,Stay hydrated
-15,Mild Asthma,Avoid smoke and dust
-16,Skin Infection,Maintain hygiene
-17,Motion Sickness,Avoid heavy meals before travel
-18,Constipation,Eat fiber-rich food
-19,Anxiety,Practice meditation
-20,Insomnia,Reduce screen time at night
-21,Mild Anemia,Eat iron-rich foods
-22,Dental Infection,Maintain oral hygiene
-23,UTI,Drink more water
+1,Common Cold,"1. Maintain proper hand hygiene. 2. Drink warm fluids regularly. 3. Avoid sudden exposure to cold weather. 4. Take adequate rest for faster recovery."
+2,Flu,"1. Stay hydrated throughout the day. 2. Get enough sleep and rest. 3. Avoid crowded places during outbreaks. 4. Eat nutritious food to strengthen immunity."
+3,Migraine,"1. Reduce stress levels. 2. Avoid loud noises and bright lights. 3. Maintain a regular sleep schedule. 4. Drink enough water daily."
+4,Food Poisoning,"1. Eat freshly prepared hygienic food. 2. Avoid stale or uncovered meals. 3. Drink clean and safe water. 4. Wash hands before eating."
+5,Allergy,"1. Avoid dust, pollen, and smoke exposure. 2. Keep surroundings clean. 3. Use protective masks when necessary. 4. Avoid known allergens."
+6,Dehydration,"1. Drink sufficient water daily. 2. Stay hydrated during physical activity. 3. Consume electrolyte-rich fluids if needed. 4. Avoid excessive heat exposure."
+7,Acidity,"1. Avoid oily and spicy foods. 2. Eat smaller meals at regular intervals. 3. Avoid junk food consumption. 4. Do not lie down immediately after eating."
+8,Viral Fever,"1. Take proper rest. 2. Drink plenty of fluids. 3. Maintain personal hygiene. 4. Monitor body temperature regularly."
+9,Sinusitis,"1. Avoid cold environments. 2. Reduce exposure to dust and pollution. 3. Practice steam inhalation when needed. 4. Stay properly hydrated."
+10,Conjunctivitis,"1. Avoid touching or rubbing the eyes. 2. Maintain proper eye hygiene. 3. Do not share towels or personal items. 4. Wash hands frequently."
+11,Ear Infection,"1. Keep ears clean and dry. 2. Avoid inserting sharp objects into the ears. 3. Protect ears from dirty water. 4. Seek medical help if pain increases."
+12,Tonsillitis,"1. Drink warm fluids regularly. 2. Maintain proper oral hygiene. 3. Avoid cold foods and beverages. 4. Rest the voice when throat irritation occurs."
+13,Bronchitis,"1. Avoid smoking and secondhand smoke. 2. Stay away from dust and pollution. 3. Drink warm liquids frequently. 4. Practice breathing exercises regularly."
+14,Heat Exhaustion,"1. Stay hydrated throughout the day. 2. Avoid prolonged sun exposure. 3. Wear light cotton clothing. 4. Rest in cool and shaded places."
+15,Mild Asthma,"1. Avoid smoke and dust exposure. 2. Stay away from strong chemical odors. 3. Keep surroundings clean. 4. Carry prescribed inhalers if necessary."
+16,Skin Infection,"1. Maintain proper skin hygiene. 2. Avoid scratching affected areas. 3. Keep wounds clean and covered. 4. Use clean clothes and towels."
+17,Motion Sickness,"1. Avoid heavy meals before travel. 2. Sit in well-ventilated areas. 3. Focus on forward movement during travel. 4. Stay relaxed during journeys."
+18,Constipation,"1. Eat fiber-rich foods regularly. 2. Drink enough water daily. 3. Exercise regularly for healthy digestion. 4. Avoid excessive junk food consumption."
+19,Anxiety,"1. Practice meditation regularly. 2. Perform deep breathing exercises. 3. Maintain a balanced daily routine. 4. Ensure proper sleep and relaxation."
+20,Insomnia,"1. Reduce screen time before bed. 2. Avoid caffeine at night. 3. Follow a consistent sleep schedule. 4. Create a calm sleeping environment."
+21,Mild Anemia,"1. Eat iron-rich foods regularly. 2. Include leafy vegetables and fruits in meals. 3. Maintain proper nutrition. 4. Get regular health checkups."
+22,Dental Infection,"1. Brush and floss teeth regularly. 2. Avoid excessive sugary foods. 3. Maintain proper oral hygiene. 4. Visit a dentist for routine checkups."
+23,UTI,"1. Drink plenty of water daily. 2. Maintain personal hygiene. 3. Avoid delaying urination. 4. Wear clean and comfortable clothing."

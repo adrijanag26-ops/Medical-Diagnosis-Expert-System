@@ -1,105 +1,67 @@
-import csv
+from diagnosis_engine import all_symptoms, build_diagnosis_report
 
-# -----------------------------
-# Load Diseases and Prevention
-# -----------------------------
 
-disease_data = {}
+def format_symptom(symptom):
+    return symptom.title()
 
-with open("diseases.csv", "r") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
-        disease_data[row["disease_name"]] = row["prevention"]
-
-# -----------------------------
-# Load Rules
-# -----------------------------
-
-rules = []
-
-with open("rules.csv", "r") as file:
-    reader = csv.DictReader(file)
-
-    for row in reader:
-        symptom_list = row["symptoms"].split(",")
-
-        rules.append({
-            "disease": row["disease"],
-            "symptoms": [s.strip().lower() for s in symptom_list]
-        })
-
-# -----------------------------
-# Display Symptoms
-# -----------------------------
-
-all_symptoms = set()
-
-for rule in rules:
-    for symptom in rule["symptoms"]:
-        all_symptoms.add(symptom)
 
 print("\n===== MEDICAL DIAGNOSIS EXPERT SYSTEM =====\n")
 
 print("Available Symptoms:\n")
 
-for symptom in sorted(all_symptoms):
-    print("-", symptom.title())
-
-# -----------------------------
-# User Input
-# -----------------------------
+for symptom in all_symptoms:
+    print("-", format_symptom(symptom))
 
 user_input = input(
     "\nEnter symptoms separated by commas:\n"
 )
 
 user_symptoms = [
-    s.strip().lower()
-    for s in user_input.split(",")
+    symptom.strip().lower()
+    for symptom in user_input.split(",")
+    if symptom.strip()
 ]
 
-# -----------------------------
-# Diagnosis Logic
-# -----------------------------
+diagnosis_results = build_diagnosis_report(user_symptoms)
 
-best_match = None
-highest_score = 0
+if diagnosis_results:
+    best_result = diagnosis_results[0]
 
-for rule in rules:
-
-    match_score = 0
-
-    for symptom in rule["symptoms"]:
-        if symptom in user_symptoms:
-            match_score += 1
-
-    if match_score > highest_score:
-        highest_score = match_score
-        best_match = rule["disease"]
-
-# -----------------------------
-# Output Result
-# -----------------------------
-
-if best_match and highest_score > 0:
-
-    print("\n===== DIAGNOSIS RESULT =====")
-
-    print(f"\nPossible Disease: {best_match}")
-
+    print("\n===== HYBRID DIAGNOSIS RESULT =====")
+    print(f"\nRule Engine Category: {best_result['category']}")
     print(
-        f"\nMatched Symptoms Score: "
-        f"{highest_score}"
+        "\nML Prediction Estimate: "
+        f"{best_result['disease']} ({best_result['probability']}%)"
+    )
+    print(
+        "\nFinal Diagnosis: "
+        f"{best_result['disease']} "
+        f"({best_result['probability']}% Confidence)"
+    )
+    print(
+        "\nMatched Symptoms Score: "
+        f"{best_result['score']} of {best_result['required_symptoms']}"
     )
 
-    print(
-        f"\nPrevention Advice: "
-        f"{disease_data[best_match]}"
-    )
+    print("\nDisease Severity Assessment:")
+    print(f"- Severity: {best_result['severity']}")
+    print(f"- Urgency Level: {best_result['urgency']}")
 
+    print("\nMulti-Disease Risk Scoring:")
+    for result in diagnosis_results[:5]:
+        print(f"- {result['disease']}: {result['probability']}%")
+
+    print("\nHealthcare Recommendation Module:")
+    print("- Suggested Specialist:")
+    for specialist in best_result["specialists"]:
+        print(f"  - {specialist}")
+    print("- Visit a nearby clinic or hospital if symptoms persist or worsen.")
+
+    print(
+        "\nPrevention Advice: "
+        f"{best_result['prevention']}"
+    )
 else:
-
     print("\nNo disease matched.")
     print("Please consult a doctor.")
 
