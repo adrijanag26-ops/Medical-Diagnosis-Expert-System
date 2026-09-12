@@ -16,14 +16,22 @@ def home():
     diagnosis_report = None
 
     if request.method == "POST":
-        selected_symptoms = request.form.getlist("symptoms")
-        top_results = build_diagnosis_report(selected_symptoms)
+        if request.form.get("clear") == "true":
+            selected_symptoms = []
+            top_results = []
+            diagnosis_report = None
+            result = None
+            prevention = None
+            score = 0
+        else:
+            selected_symptoms = request.form.getlist("symptoms")
+            top_results = build_diagnosis_report(selected_symptoms)
 
-        if top_results:
-            diagnosis_report = top_results[0]
-            result = diagnosis_report["disease"]
-            prevention = diagnosis_report["prevention"]
-            score = diagnosis_report["score"]
+            if top_results:
+                diagnosis_report = top_results[0]
+                result = diagnosis_report["disease"]
+                prevention = diagnosis_report["prevention"]
+                score = diagnosis_report["score"]
 
     return render_template(
         "index.html",
