@@ -394,24 +394,45 @@ body::before {
     gap: 16px;
 }
 
-.primary-button {
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.primary-button,
+.secondary-button {
     border: none;
     border-radius: 999px;
     padding: 16px 26px;
-    background: linear-gradient(135deg, var(--surface-strong), #143b8f 78%, var(--blue));
-    color: #ffffff;
     font-family: "Outfit", sans-serif;
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.primary-button {
+    background: linear-gradient(135deg, var(--surface-strong), #143b8f 78%, var(--blue));
+    color: #ffffff;
     box-shadow: 0 18px 32px rgba(11, 18, 32, 0.22);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .primary-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 22px 36px rgba(15, 98, 254, 0.28);
+}
+
+.secondary-button {
+    background: #edf4ff;
+    color: var(--blue-deep);
+    border: 1px solid #bfd7ff;
+}
+
+.secondary-button:hover {
+    transform: translateY(-2px);
+    background: #e1edff;
 }
 
 .action-note {
